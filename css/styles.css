@@ -810,8 +810,9 @@ nav ul li a:hover {
 }
 
 .footer-container { 
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 2rem;
 }
 
 .footer-brand {
@@ -833,9 +834,8 @@ nav ul li a:hover {
 }
 
 .sub-footer {
-  display: grid;
-  grid-template-columns: 1fr 1fr ;
-  gap: 7rem;
+  display: grid; 
+  grid-template-columns: 1fr 1fr ;   
 }
 
 .footer-links h3 {
@@ -940,11 +940,13 @@ nav ul li a:hover {
 /* CBT LAYOUT */
 
 .cbt-container {
-  padding: 5rem  10rem;
+  padding: 5rem  5rem;
+   max-width: 1300px;
 }
 
 .cbt-layout {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
   gap: 3rem;
   align-items: flex-start;
   padding: 2rem 0;
@@ -971,6 +973,12 @@ nav ul li a:hover {
   display: none;
 }
 
+.question input {
+  display: inline-block;
+  margin-top: 1rem;
+}
+
+
 .question.active {
   display: block;
 }
@@ -979,9 +987,10 @@ ul#questionList {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 0.5rem;
+  padding: 0.5rem;
 }
 
-aside h4 {
+aside h2 {
   margin-bottom: 1rem;
 }
 
@@ -1004,7 +1013,6 @@ aside h4 {
 }
 
 .quiz-card {
-  width: 100vh;
   background: #eee;
   border-radius: 1rem;
   box-shadow: 0 4px 12px rgba(0,0,0,0.1);
@@ -1041,21 +1049,33 @@ select {
 .quiz-actions {
   display: flex;
   justify-content: space-between;
-  margin-top: 1.5rem;
+  gap: 1rem;
+  margin-top: 2rem;
 }
 
-.quiz-actions button {
-  padding: 0.5rem 1.5rem;
+.quiz-actions .btn {
+  padding: 0.8rem 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.quiz-actions .btn:hover {
+  background: gold;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.quiz-actions .btn.outline {
   background: transparent;
   border: 2px solid gold;
-  color: #555;
-  cursor: pointer;
-  font-size: 1rem;
+  color: #c6951a;
 }
 
-
-#prevBtn {
-  margin-left: 25rem;
+.quiz-actions .btn.outline:hover {
+  color: #c6951a;
+  transform: translateY(-2px);
 }
 
 .result-card {
@@ -1073,12 +1093,16 @@ select {
   z-index: 9999;       
 }
 
-.result-card.hidden {
-  display: none;
+#questionList li.answered {
+  background-color: gold; 
+  border-radius: 6px;
+  padding: 4px 8px;
+  color: #0f5132;
+  font-weight: bold;
 }
 
-input {
-  margin-right: 10px;
+.result-card.hidden {
+  display: none;
 }
 
 #feedback {
@@ -1118,11 +1142,211 @@ input {
   display: none !important;
 }
 
+/* Responsive Breakpoints */
+@media (max-width: 992px) {
+  .cbt-container {
+    padding: 3rem;
+  }
+  .cbt-layout {
+    grid-template-columns: 1fr;
+  }
+  .cbt-sidebar {
+    order: 1;
+  }
+}
 
+@media (max-width: 600px) {
+  .cbt-container {
+    padding: 1rem;
+  }
+  .quiz-card {
+    padding: 1.2rem;
+  }
+  #questionList li {
+    font-size: 0.8rem;
+    padding: 0.4rem;
+  }
+  .quiz-meta {
+    font-size: 0.85rem;
+  }
+}
 
+@media (max-width: 598px) {
+  .cbt-sidebar {
+    position: relative;   /* no more fixed */
+    width: 100%;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid #ddd;
+  }
+}
+/* CBT LOGIN */
+.cbt-login {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #fff;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  padding: 4rem 8rem;
+}
+
+.cbt-login div {
+  background: #f4f4f4;
+}
+
+.cbt-login img {
+  width: 80%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cbt-login form {
+  flex: 1;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.cbt-login form h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #c6951a;
+}
+
+.cbt-login label {
+  margin: 10px 0 5px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+}
+
+.cbt-login input {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+  font-size: 14px;
+  transition: 0.3s ease;
+  width: 100%;
+}
+
+.cbt-login input:focus {
+  border-color: #f2c94c;
+  box-shadow: 0 0 5px rgba(78, 84, 200, 0.3);
+}
+
+.cbt-login button {
+  margin-top: 20px;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #c6951a;
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.cbt-login button:hover {
+  background: #f2c94c;
+}
+
+.cbt-signin {
+  display: flex;
+  background: #fff;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  padding: 4rem 8rem;
+}
+
+.cbt-signin > div {
+  flex: 1;
+  background: #f4f4f4;
+}
+
+.cbt-signin > div img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cbt-signin form {
+  flex: 1;
+  padding: 40px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.cbt-signin form h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.cbt-signin label {
+  margin: 12px 0 5px;
+  font-weight: 600;
+  color: #444;
+  font-size: 14px;
+}
+
+.cbt-signin input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+  transition: 0.3s ease;
+}
+
+.cbt-signin input:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 6px rgba(102, 126, 234, 0.3);
+}
+
+.cbt-signin button {
+  margin-top: 20px;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #667eea;
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.cbt-signin button:hover {
+  background: #4b5fe2;
+}
+
+.cbt-signin p {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 14px;
+  color: #555;
+}
+
+.cbt-signin p a {
+  color: #667eea;
+  font-weight: 600;
+  text-decoration: none;
+  margin-left: 5px;
+  transition: color 0.3s ease;
+}
+
+.cbt-signin p a:hover {
+  color: #4b5fe2;
+}
 
 /* MEDIA QUERY */
-
 @media (max-width: 1080px) {
  /* HEADER */
  nav {
@@ -1189,14 +1413,19 @@ input {
   margin-top: 2rem;
  }
  
- .footer-brand {
-  margin-right: 20rem;
- }
 }
 
 @media (max-width:768px) {
   .about-content {
     grid-template-columns:1fr;
+  }
+  .cbt-login {
+    flex-direction: column;
+    max-width: 400px;
+  }
+
+  .cbt-login > div {
+    display: none; 
   }
 }
 
